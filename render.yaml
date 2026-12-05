@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: sound-music-rights-v4
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:////data/sound_v4.db
+      - key: ACRCLOUD_HOST
+        sync: false
+      - key: ACRCLOUD_ACCESS_KEY
+        sync: false
+      - key: ACRCLOUD_ACCESS_SECRET
+        sync: false
+      - key: AUDD_API_TOKEN
+        sync: false
+      - key: YOUTUBE_API_KEY
+        sync: false
+    disk:
+      name: sound-rights-data
+      mountPath: /data
+      sizeGB: 1

@@ -1,0 +1,11 @@
+services:
+  sound-rights:
+    build: .
+    ports: ["8000:8000"]
+    env_file: .env
+    environment:
+      DATABASE_URL: sqlite:////app/data/sound_v4.db
+    volumes: ["sound_data:/app/data"]
+    restart: unless-stopped
+volumes:
+  sound_data:

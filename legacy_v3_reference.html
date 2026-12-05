@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOUND Music Rights System V3.0</title>
+<style>
+:root{--bg:#080d18;--panel:#111d30;--panel2:#0b1627;--line:#273a55;--text:#eef5ff;--muted:#94a8c4;--blue:#59a9ff;--cyan:#3ad8d0;--green:#48d59b;--amber:#f4c05e;--red:#ff8181}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1a3a60 0,transparent 38%),var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,Arial,sans-serif}.app{max-width:1280px;margin:auto;padding:24px 20px 55px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-bottom:20px;border-bottom:1px solid #1e3048}.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.6px}.logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#061321;font-size:23px}.pills{display:flex;gap:8px;flex-wrap:wrap}.pill{border:1px solid #2d5b80;background:#102941;color:#b5ddff;border-radius:99px;padding:6px 10px;font-size:11px}.pill.ok{border-color:#28634b;background:#10291f;color:#aaf0ce}
+.hero{padding:28px 0 18px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--cyan);font-weight:800}.hero h1{font-size:clamp(28px,4vw,41px);line-height:1.1;margin:8px 0}.hero p{color:var(--muted);max-width:800px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:16px 0 19px}.stat,.card{background:linear-gradient(160deg,#142239,#0d1728);border:1px solid var(--line);border-radius:16px}.stat{padding:14px}.stat b{display:block;font-size:24px}.stat span{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:15px}.card{padding:18px;min-width:0}.card h2{font-size:16px;margin:0}.desc{font-size:12px;color:var(--muted);margin:4px 0 15px}.tabs{display:flex;gap:7px;margin-bottom:13px}.tab{padding:8px 12px;border-radius:9px;background:#0a1423;color:var(--muted);border:1px solid var(--line);cursor:pointer}.tab.active{background:#17395c;border-color:#3b80ba;color:white}
+.drop{display:block;text-align:center;padding:22px 12px;border:1.5px dashed #49698c;border-radius:13px;background:#0a1728;cursor:pointer}.drop:hover{border-color:var(--cyan);background:#10253a}.drop strong{display:block;margin:5px}.drop small{color:var(--muted)}.drop .ico{font-size:27px}input[type=file]{display:none}
+input[type=text],input[type=url],select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:#091321;color:var(--text);outline:none}input:focus,select:focus{border-color:var(--blue)}.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}.full{grid-column:1/-1}
+.btn{border:0;border-radius:9px;padding:10px 14px;background:linear-gradient(100deg,#398de9,#2bc4c5);color:#041321;font-weight:800;cursor:pointer}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.ghost{background:#1a2b43;border:1px solid #344d6b;color:#e0edff}.btn.red{background:#39212a;border:1px solid #70404b;color:#ffc6c6}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.fileinfo{display:none;margin-top:10px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#0a1727;font-size:12px;overflow-wrap:anywhere}
+.progress{display:none;height:6px;background:#07111e;border-radius:8px;overflow:hidden;margin-top:13px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .25s}.status{font-size:12px;color:var(--muted);min-height:20px;margin-top:8px}.result{display:none;margin-top:13px}.resultbox{padding:14px;border-radius:12px;border:1px solid #2b684e;background:#0e261f}.resultbox.warn{border-color:#72592d;background:#2a2111}.resultbox h3{margin:0 0 4px;font-size:15px}.resultbox p{margin:4px 0;color:#c5d5e8;font-size:12px}.meter{height:8px;background:#0b1420;border-radius:9px;overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--amber))}
+.headrow{display:flex;justify-content:space-between;align-items:center;gap:10px}.tag{font-size:10px;color:#b5d9ff;border:1px solid #355777;border-radius:99px;padding:3px 7px}.list{display:grid;gap:8px;margin-top:12px}.entry{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0a1423;border:1px solid var(--line);border-radius:10px;padding:10px}.entrymain{min-width:0}.entryname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}.meta{color:var(--muted);font-size:11px}.empty{padding:13px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:12px}
+.tablewrap{overflow:auto;margin-top:10px}table{border-collapse:collapse;width:100%;min-width:600px;font-size:12px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #26374e}th{color:#aabed8}td{color:#dce8f8}
+.note{margin-top:15px;border-left:3px solid var(--amber);background:#211d14;color:#ddcda1;padding:10px 12px;border-radius:0 9px 9px 0;font-size:11px}.footer{text-align:center;color:#71839d;font-size:11px;margin-top:24px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.app{padding:16px 12px 40px}header{align-items:flex-start;flex-direction:column}.card{padding:14px}.fields{grid-template-columns:1fr}.full{grid-column:auto}}
+</style></head>
+<body><main class="app">
+<header><div class="brand"><div class="logo">♫</div><span>SOUND MUSIC RIGHTS SYSTEM</span></div><div class="pills"><span class="pill">VERSION 3.0</span><span class="pill ok">● LOCAL DATABASE</span></div></header>
+<section class="hero"><div class="eyebrow">AUDIO MATCHING • CATALOGUE • REPORTING</div><h1>Music Rights Checker</h1><p>Phiên bản 3.0 bổ sung đối chiếu theo đoạn, đặc trưng chroma, khả năng chịu thay đổi tốc độ ở mức thử nghiệm, cơ sở dữ liệu lưu trên trình duyệt và báo cáo kiểm tra.</p></section>
+<section class="stats"><div class="stat"><b id="sTracks">0</b><span>Mẫu tham chiếu</span></div><div class="stat"><b id="sChecks">0</b><span>Lượt kiểm tra</span></div><div class="stat"><b id="sHigh">0</b><span>Kết quả cần rà soát</span></div><div class="stat"><b>V3.0</b><span>Chroma sequence matcher</span></div></section>
+<div class="grid">
+<section class="card"><h2>01 / Kiểm tra âm thanh</h2><p class="desc">Tải tệp âm thanh cần rà soát hoặc ghi nhận URL YouTube.</p>
+<div class="tabs"><button class="tab active" id="audioTab">Tệp âm thanh</button><button class="tab" id="urlTab">YouTube URL</button></div>
+<div id="audioPane"><label class="drop" id="queryDrop"><div class="ico">⇧</div><strong>Kéo thả hoặc nhấn để chọn tệp</strong><small>MP3, WAV, M4A, OGG, FLAC — tùy trình duyệt</small><input id="queryFile" type="file" accept="audio/*"></label><div class="fileinfo" id="queryInfo"></div>
+<div class="fields"><input id="queryTitle" type="text" placeholder="Tên bản nhạc (không bắt buộc)"><input id="queryArtist" type="text" placeholder="Nghệ sĩ / Label"></div>
+<div class="actions"><button class="btn" id="run" disabled>Phân tích & đối chiếu</button><button class="btn ghost" id="reset">Làm mới</button></div></div>
+<div id="urlPane" style="display:none"><input id="yt" type="url" placeholder="https://www.youtube.com/watch?v=..."><div class="fields"><input id="ytTitle" type="text" placeholder="Tên video / bản nhạc"><input id="ytOwner" type="text" placeholder="Kênh / chủ sở hữu"></div><div class="actions"><button class="btn" id="saveUrl">Ghi nhận URL</button></div><p class="desc" style="margin-top:10px">Không tự tải hoặc trích xuất âm thanh từ YouTube. URL chỉ được ghi nhận vào lịch sử.</p></div>
+<div class="progress" id="progress"><div class="bar" id="bar"></div></div><div class="status" id="status"></div><div class="result" id="result"></div>
+</section>
+<aside class="card"><div class="headrow"><h2>02 / SOUND Reference Catalog</h2><span class="tag">LOCAL INDEX</span></div><p class="desc">Thêm bản nhạc bạn sở hữu hoặc được phép dùng làm mẫu đối chiếu.</p>
+<label class="drop" id="refDrop"><div class="ico">＋</div><strong>Thêm tệp vào thư viện tham chiếu</strong><small>Chọn nhiều bản nhạc cùng lúc<input id="refFiles" type="file" accept="audio/*" multiple></small></label>
+<div class="fields"><input id="catalogName" type="text" placeholder="Tên catalog (VD: SOUND Catalog)"><input id="catalogOwner" type="text" placeholder="Chủ sở hữu / Label"></div>
+<div class="actions"><button class="btn ghost" id="import">Nhập catalog JSON</button><input id="importFile" type="file" accept=".json,application/json" style="display:none"><button class="btn ghost" id="exportCatalog">Xuất catalog</button><button class="btn red" id="clear">Xóa catalog</button></div>
+<div class="list" id="catalogList"><div class="empty">Đang tải cơ sở dữ liệu...</div></div>
+<div class="note">Chỉ lưu dấu vân tay và metadata, không lưu bản ghi âm gốc. Dữ liệu nằm trong IndexedDB của trình duyệt trên thiết bị hiện tại.</div>
+</aside></div>
+<section class="card" style="margin-top:15px"><div class="headrow"><div><h2>03 / Lịch sử kiểm tra</h2><p class="desc" style="margin-bottom:0">Báo cáo các kết quả đối chiếu trong trình duyệt này.</p></div><div class="actions" style="margin:0"><button class="btn ghost" id="csv">Xuất CSV</button><button class="btn ghost" id="json">Xuất JSON</button></div></div>
+<div class="tablewrap"><table><thead><tr><th>Thời gian</th><th>Bản nhạc</th><th>Mẫu gần nhất</th><th>Điểm</th><th>Đánh giá sàng lọc</th></tr></thead><tbody id="history"><tr><td colspan="5"><div class="empty">Chưa có lượt kiểm tra.</div></td></tr></tbody></table></div></section>
+<div class="note"><b>Minh bạch kỹ thuật:</b> V3.0 dùng chroma sequence matching trên âm thanh đã giải mã trong trình duyệt. Cách này có thể hỗ trợ so khớp một số đoạn và thay đổi tốc độ nhỏ, nhưng KHÔNG bảo đảm nhận diện remix, mashup, pitch-shift hoặc bản phối lại. Điểm số là độ tương đồng thuật toán, không phải xác suất vi phạm. Công cụ không kết nối YouTube Content ID, không truy cập kho bản quyền toàn cầu và không đưa ra kết luận pháp lý.</div>
+<div class="footer">SOUND Music Rights System • Version 3.0 • Internal screening prototype</div></main>
+<script>
+const $=id=>document.getElementById(id);let queryFile=null,catalog=[],historyRows=[],checks=0,highCount=0,db=null;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB';
+function say(s){$('status').textContent=s}function stats(){$('sTracks').textContent=catalog.length;$('sChecks').textContent=checks;$('sHigh').textContent=highCount}
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open('SOUND_Music_Rights_V3',1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('catalog'))d.createObjectStore('catalog',{keyPath:'id'});if(!d.objectStoreNames.contains('history'))d.createObjectStore('history',{autoIncrement:true})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+function storePut(name,obj){return new Promise((res,rej)=>{const tx=db.transaction(name,'readwrite');tx.objectStore(name).put(obj);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
+function storeAll(name){return new Promise((res,rej)=>{const q=db.transaction(name).objectStore(name).getAll();q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+function storeClear(name){return new Promise((res,rej)=>{const tx=db.transaction(name,'readwrite');tx.objectStore(name).clear();tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
+function uid(){return crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)}
+function selectQuery(f){queryFile=f;$('queryInfo').style.display='block';$('queryInfo').textContent='♫ '+f.name+' • '+fmt(f.size);$('run').disabled=false;$('result').style.display='none';say('')}
+$('audioTab').onclick=()=>{$('audioTab').classList.add('active');$('urlTab').classList.remove('active');$('audioPane').style.display='block';$('urlPane').style.display='none'};
+$('urlTab').onclick=()=>{$('urlTab').classList.add('active');$('audioTab').classList.remove('active');$('audioPane').style.display='none';$('urlPane').style.display='block'};
+$('queryDrop').onclick=()=>$('queryFile').click();$('queryFile').onchange=e=>{if(e.target.files[0])selectQuery(e.target.files[0])};
+$('queryDrop').addEventListener('dragover',e=>{e.preventDefault();$('queryDrop').style.borderColor='#3ad8d0'});$('queryDrop').addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer.files[0])selectQuery(e.dataTransfer.files[0])});
+$('reset').onclick=()=>{queryFile=null;$('queryFile').value='';$('queryInfo').style.display='none';$('run').disabled=true;$('result').style.display='none';say('')};
+$('refDrop').onclick=()=>$('refFiles').click();
+$('refFiles').onchange=async e=>{for(const f of [...e.target.files]){say('Đang phân tích mẫu: '+f.name);try{const fp=await fingerprint(f);const item={id:uid(),name:f.name,size:f.size,owner:$('catalogOwner').value.trim(),catalog:$('catalogName').value.trim()||'SOUND Catalog',added:new Date().toISOString(),duration:fp.duration,fp};catalog.push(item);await storePut('catalog',item)}catch(err){say('Không đọc được '+f.name+'. Hãy thử tệp WAV hoặc MP3.')}}renderCatalog();say('Đã cập nhật catalog.');e.target.value=''};
+async function fingerprint(file){
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('AudioContext unavailable');
+ const ctx=new AC();let audio;try{audio=await ctx.decodeAudioData(await file.arrayBuffer())}finally{await ctx.close()}
+ const sr=audio.sampleRate,N=4096,hop=2048,len=audio.length,mono=new Float32Array(len);
+ for(let c=0;c<audio.numberOfChannels;c++){const d=audio.getChannelData(c);for(let i=0;i<len;i++)mono[i]+=d[i]/audio.numberOfChannels}
+ const feats=[],hann=new Float32Array(N);for(let i=0;i<N;i++)hann[i]=.5-.5*Math.cos(2*Math.PI*i/(N-1));
+ for(let start=0;start+N<len;start+=hop){
+  const re=new Float32Array(N),im=new Float32Array(N);for(let i=0;i<N;i++)re[i]=mono[start+i]*hann[i];
+  // Radix-2 FFT, iterative Cooley-Tukey.
+  for(let i=1,j=0;i<N;i++){let bit=N>>1;for(;j&bit;bit>>=1)j^=bit;j^=bit;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}
+  for(let size=2;size<=N;size*=2){const half=size>>1,step=-2*Math.PI/size;for(let base=0;base<N;base+=size){for(let j=0;j<half;j++){const a=step*j,wr=Math.cos(a),wi=Math.sin(a),k=base+j+half,tr=wr*re[k]-wi*im[k],ti=wr*im[k]+wi*re[k],u=base+j;re[k]=re[u]-tr;im[k]=im[u]-ti;re[u]+=tr;im[u]+=ti}}}
+  const chroma=new Float32Array(12);for(let k=2;k<N/2;k++){const freq=k*sr/N;if(freq<55||freq>5000)continue;const midi=69+12*Math.log2(freq/440),pc=((Math.round(midi)%12)+12)%12;const mag=Math.hypot(re[k],im[k]);chroma[pc]+=mag}
+  let sum=0;for(let i=0;i<12;i++){chroma[i]=Math.log1p(chroma[i]);sum+=chroma[i]*chroma[i]}const norm=Math.sqrt(sum)||1;for(let i=0;i<12;i++)chroma[i]/=norm;
+  feats.push(Array.from(chroma));
+ }
+ if(feats.length<3)throw Error('Audio too short');return {frames:feats,duration:audio.duration,hopSeconds:hop/sr};
+}
+function cos(a,b,shift=0){let d=0,aa=0,bb=0;for(let i=0;i<12;i++){const x=a[i],y=b[(i+shift+12)%12];d+=x*y;aa+=x*x;bb+=y*y}return d/(Math.sqrt(aa*bb)||1)}
+function scoreSequence(q,r){
+ if(!q?.frames||!r?.frames)return null;
+ // Try modest tempo ratios and chroma rotations. This is exploratory matching, not a forensic fingerprint.
+ const ratios=[.90,.95,1,1.05,1.10],rotations=[0,1,11];let best={score:0,coverage:0,tempo:1,pitchClassOffset:0};
+ for(const tempo of ratios)for(const rot of rotations){
+  const qf=q.frames,rf=r.frames;const qStep=Math.max(1,Math.floor(qf.length/100));let top=0,topCoverage=0;
+  const maxOffset=Math.max(0,rf.length-Math.floor(qf.length*tempo));
+  const stride=Math.max(1,Math.floor(maxOffset/90));
+  for(let offset=0;offset<=maxOffset;offset+=stride){
+   let sum=0,n=0,valid=0;for(let i=0;i<qf.length;i+=qStep){const j=Math.round(offset+i*tempo);if(j>=rf.length)continue;sum+=Math.max(0,cos(qf[i],rf[j],rot));n++;if(cos(qf[i],rf[j],rot)>.78)valid++}
+   const avg=n?sum/n:0,cov=n?valid/n:0,combined=avg*.82+cov*.18;if(combined>top){top=combined;topCoverage=n? n/Math.ceil(qf.length/qStep):0}
+  }
+  if(top>best.score)best={score:top,coverage:topCoverage,tempo,pitchClassOffset:rot}
+ }
+ return best;
+}
+function renderCatalog(){const el=$('catalogList');if(!catalog.length)el.innerHTML='<div class="empty">Chưa có mẫu tham chiếu.</div>';else el.innerHTML=catalog.map((r,i)=>`<div class="entry"><div class="entrymain"><div class="entryname">♫ ${esc(r.name)}</div><div class="meta">${esc(r.owner||'Chưa ghi chủ sở hữu')} • ${esc(r.catalog)} • ${r.duration?r.duration.toFixed(1)+' giây':''}</div></div><button class="btn red" data-del="${i}" style="padding:5px 9px">×</button></div>`).join('');el.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{const item=catalog.splice(+b.dataset.del,1)[0];const tx=db.transaction('catalog','readwrite');tx.objectStore('catalog').delete(item.id);renderCatalog()});stats()}
+$('clear').onclick=async()=>{if(confirm('Xóa toàn bộ mẫu tham chiếu đã lưu trên trình duyệt?')){catalog=[];await storeClear('catalog');renderCatalog();$('result').style.display='none'}};
+function showResult(best){const el=$('result');el.style.display='block';if(!best){el.innerHTML='<div class="resultbox warn"><h3>Chưa đủ dữ liệu</h3><p>Chưa có mẫu tham chiếu phân tích được. Hãy thêm tệp vào catalog trước.</p></div>';return}
+ const pct=Math.round(best.score*100),label=pct>=88?'Tương đồng kỹ thuật cao – cần rà soát':pct>=73?'Có điểm tương đồng – cần nghe kiểm tra':'Chưa thấy tương đồng mạnh';el.innerHTML=`<div class="resultbox ${pct>=88?'warn':''}"><h3>${label}</h3><p>Mẫu gần nhất: <b>${esc(best.item.name)}</b> • ${esc(best.item.owner||best.item.catalog)}</p><div class="meter"><i style="width:${Math.min(100,pct)}%"></i></div><p><b>${pct}%</b> điểm tương đồng thuật toán • Đoạn khớp ước tính: ${Math.round(best.coverage*100)}% • Hệ số tốc độ thử: ${best.tempo.toFixed(2)}x</p><p>Đây là chỉ số sàng lọc, không phải xác suất vi phạm. Nghe đối chiếu và kiểm tra giấy phép trước khi kết luận.</p></div>`}
+$('run').onclick=async()=>{if(!queryFile)return;$('run').disabled=true;$('progress').style.display='block';$('bar').style.width='10%';$('result').style.display='none';try{say('Đang giải mã và tạo chroma fingerprint...');const q=await fingerprint(queryFile);$('bar').style.width='55%';say('Đang so khớp chuỗi âm thanh với catalog...');let scored=[];for(let i=0;i<catalog.length;i++){const s=scoreSequence(q,catalog[i]);if(s)scored.push({...s,item:catalog[i]});$('bar').style.width=(55+40*(i+1)/Math.max(1,catalog.length))+'%';await new Promise(r=>setTimeout(r,0))}
+ scored.sort((a,b)=>b.score-a.score);const best=scored[0]||null;checks++;const pct=best?Math.round(best.score*100):null;const title=$('queryTitle').value.trim()||queryFile.name;const row={time:new Date().toLocaleString('vi-VN'),title,artist:$('queryArtist').value.trim(),match:best?.item.name||'Không có mẫu phù hợp',score:pct,note:best?(pct>=88?'Cần rà soát ưu tiên':pct>=73?'Nghe kiểm tra thủ công':'Chưa thấy tương đồng mạnh'):'Chưa có mẫu tham chiếu'};historyRows.unshift(row);await storePut('history',row);if(pct!==null&&pct>=88)highCount++;renderHistory();showResult(best);stats();say('Đã hoàn tất kiểm tra nội bộ.');$('bar').style.width='100%';
+ }catch(e){console.error(e);say('Không thể phân tích tệp. Hãy thử MP3 hoặc WAV khác.')}finally{$('run').disabled=!queryFile}};
+function renderHistory(){const el=$('history');if(!historyRows.length)el.innerHTML='<tr><td colspan="5"><div class="empty">Chưa có lượt kiểm tra.</div></td></tr>';else el.innerHTML=historyRows.map(r=>`<tr><td>${esc(r.time)}</td><td>${esc(r.title)}</td><td>${esc(r.match)}</td><td>${r.score===null?'—':r.score+'%'}</td><td>${esc(r.note)}</td></tr>`).join('')}
+$('saveUrl').onclick=async()=>{const url=$('yt').value.trim();if(!/^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(url)){say('Vui lòng nhập URL YouTube hợp lệ.');return}const row={time:new Date().toLocaleString('vi-VN'),title:$('ytTitle').value.trim()||url,artist:$('ytOwner').value.trim(),match:'Chưa phân tích nội dung URL',score:null,note:'Chỉ ghi nhận liên kết'};historyRows.unshift(row);checks++;await storePut('history',row);renderHistory();stats();$('result').style.display='block';$('result').innerHTML='<div class="resultbox warn"><h3>Đã ghi nhận URL</h3><p>Không trích xuất âm thanh từ YouTube. Để kiểm tra, hãy tải lên tệp âm thanh bạn có quyền sử dụng.</p></div>';say('URL hợp lệ và đã lưu vào lịch sử.')};
+function download(name,data,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$('exportCatalog').onclick=()=>download('SOUND_catalog_v3.json',JSON.stringify(catalog,null,2),'application/json');
+$('import').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const arr=JSON.parse(await f.text());if(!Array.isArray(arr))throw Error();let added=0;for(const r of arr){if(r&&r.name&&r.fp?.frames?.length){const item={...r,id:r.id||uid()};catalog.push(item);await storePut('catalog',item);added++}}renderCatalog();say('Đã nhập '+added+' mẫu có fingerprint.')}catch(err){say('Tệp JSON không đúng định dạng catalog V3.')}e.target.value=''};
+$('json').onclick=()=>download('SOUND_rights_report_v3.json',JSON.stringify({generatedAt:new Date().toISOString(),catalog:catalog.map(({fp,...r})=>r),history:historyRows,disclaimer:'Screening result only; not a legal determination.'},null,2),'application/json');
+$('csv').onclick=()=>{const rows=[['Thời gian','Bản nhạc','Mẫu gần nhất','Điểm','Đánh giá'],...historyRows.map(r=>[r.time,r.title,r.match,r.score??'',r.note])];download('SOUND_rights_report_v3.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n'),'text/csv;charset=utf-8')};
+(async()=>{try{db=await openDB();catalog=await storeAll('catalog');historyRows=await storeAll('history');historyRows.reverse();checks=historyRows.length;highCount=historyRows.filter(r=>r.score!==null&&r.score>=88).length;renderCatalog();renderHistory();stats();say('Cơ sở dữ liệu cục bộ đã sẵn sàng.')}catch(e){say('Không mở được IndexedDB. Hãy dùng trình duyệt hiện đại và mở tệp qua localhost/HTTPS.')}})();
+</script></body></html>

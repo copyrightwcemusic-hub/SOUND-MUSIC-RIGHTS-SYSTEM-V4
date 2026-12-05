@@ -1,0 +1,12 @@
+{
+  "name": "SOUND Music Rights System",
+  "short_name": "SOUND Rights",
+  "description": "Music recognition and rights research dashboard",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#080d1b",
+  "theme_color": "#080d1b",
+  "icons": [{"src": "/static/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
+}
